@@ -1,0 +1,181 @@
+#include <iostream> // For input/output operations (like printing to console)
+#include <string>   // For using std::string
+#include <vector>   // For using std::vector (which is like a dynamic list)
+#include <numeric>  // For std::accumulate (summing elements in a range)
+#include <algorithm> // For std::sort, std::remove_if, std::transform, etc.
+#include <set>      // For efficiently checking if a character is a vowel
+
+// 1. Write a function in C++ that takes in two integers, x and y, and returns the sum of x and y.
+int sum_two_integers(int x, int y) {
+    return x + y;
+}
+
+// 2. Write a function in C++ that takes in a string and returns the number of vowels in the string.
+int count_vowels(const std::string& str) {
+    int count = 0;
+    // Using a set for quick lookup of vowels
+    std::set<char> vowels = {'a', 'e', 'i', 'o', 'u', 'A', 'E', 'I', 'O', 'U'};
+    for (char c : str) {
+        if (vowels.count(c)) { // Check if the character is in our set of vowels
+            count++;
+        }
+    }
+    return count;
+}
+
+// 3. Write a function in C++ that takes in a list of integers and returns the average of all the integers in the list.
+// Using a vector<int> as the "list of integers"
+double calculate_average(const std::vector<int>& numbers) {
+    if (numbers.empty()) {
+        return 0.0; // Avoid division by zero if the list is empty
+    }
+    // std::accumulate sums up all elements in the vector
+    long long sum = std::accumulate(numbers.begin(), numbers.end(), 0LL); // 0LL to ensure long long sum
+    return static_cast<double>(sum) / numbers.size(); // Cast to double for floating-point division
+}
+
+// 4. Write a function in C++ that takes in a sentence and returns the sentence with all the vowels removed.
+std::string remove_vowels(const std::string& sentence) {
+    std::string result = "";
+    std::set<char> vowels = {'a', 'e', 'i', 'o', 'u', 'A', 'E', 'I', 'O', 'U'};
+    for (char c : sentence) {
+        if (vowels.find(c) == vowels.end()) { // If character is NOT a vowel
+            result += c;
+        }
+    }
+    return result;
+}
+
+// 5. Write a function in C++ that takes in a list of strings and returns the longest string in the list.
+std::string find_longest_string(const std::vector<std::string>& strings) {
+    if (strings.empty()) {
+        return ""; // Return an empty string if the list is empty
+    }
+    std::string longest = "";
+    for (const std::string& s : strings) {
+        if (s.length() > longest.length()) {
+            longest = s;
+        }
+    }
+    return longest;
+}
+
+// 6. Write a function in C++ that takes in a list of integers and returns the median value.
+// Note: This assumes the list can be modified for sorting, or we make a copy.
+// We'll make a copy to keep the original list unchanged.
+double find_median(std::vector<int> numbers) { // Pass by value to allow local sorting
+    if (numbers.empty()) {
+        // You might want to throw an exception or return a special value
+        // if the list is empty. For simplicity, returning 0.0.
+        return 0.0;
+    }
+
+    std::sort(numbers.begin(), numbers.end()); // Sort the list
+
+    int n = numbers.size();
+    if (n % 2 == 1) {
+        // Odd number of elements, median is the middle element
+        return static_cast<double>(numbers[n / 2]);
+    } else {
+        // Even number of elements, median is the average of the two middle elements
+        return static_cast<double>(numbers[n / 2 - 1] + numbers[n / 2]) / 2.0;
+    }
+}
+
+// 7. Write a function in C++ that takes in a list of integers and returns a new list with all the even numbers removed.
+std::vector<int> remove_even_numbers(const std::vector<int>& numbers) {
+    std::vector<int> result;
+    for (int num : numbers) {
+        if (num % 2 != 0) { // If the number is odd
+            result.push_back(num);
+        }
+    }
+    return result;
+}
+
+// 8. Write a function in C++ that takes in a list of strings and returns a new list with all the strings sorted in alphabetical order.
+std::vector<std::string> sort_strings_alphabetically(const std::vector<std::string>& strings) {
+    std::vector<std::string> sorted_strings = strings; // Make a copy
+    std::sort(sorted_strings.begin(), sorted_strings.end()); // Sort the copy
+    return sorted_strings;
+}
+
+// 9. Write a function in C++ that takes in a list of integers and returns the sum of all the integers in the list.
+// This is very similar to calculate_average, just without the division.
+long long sum_all_integers(const std::vector<int>& numbers) {
+    return std::accumulate(numbers.begin(), numbers.end(), 0LL); // 0LL ensures sum can handle large values
+}
+
+// 10. Write a function in C++ that takes in a list of strings and returns a new list with all the strings reversed.
+std::vector<std::string> reverse_all_strings(const std::vector<std::string>& strings) {
+    std::vector<std::string> reversed_list;
+    for (const std::string& s : strings) {
+        std::string temp = s; // Create a mutable copy of the string
+        std::reverse(temp.begin(), temp.end()); // Reverse the copy
+        reversed_list.push_back(temp);
+    }
+    return reversed_list;
+}
+
+// --- Example Usage (main function) ---
+int main() {
+    std::cout << "--- Assignment 3 Solutions ---" << std::endl;
+
+    // 1. Sum two integers
+    std::cout << "1. Sum of 5 and 7: " << sum_two_integers(5, 7) << std::endl; // Expected: 12
+
+    // 2. Count vowels
+    std::string text_vowels = "Hello World";
+    std::cout << "2. Vowels in '" << text_vowels << "': " << count_vowels(text_vowels) << std::endl; // Expected: 3 (e, o, o)
+
+    // 3. Calculate average
+    std::vector<int> nums_avg = {10, 20, 30, 40, 50};
+    std::cout << "3. Average of {10, 20, 30, 40, 50}: " << calculate_average(nums_avg) << std::endl; // Expected: 30.0
+
+    // 4. Remove vowels
+    std::string text_remove_vowels = "Programming is fun!";
+    std::cout << "4. '" << text_remove_vowels << "' without vowels: " << remove_vowels(text_remove_vowels) << std::endl; // Expected: Prgrmmng s fn!
+
+    // 5. Find longest string
+    std::vector<std::string> str_list_longest = {"apple", "banana", "kiwi", "grapefruit"};
+    std::cout << "5. Longest string in {'apple', 'banana', 'kiwi', 'grapefruit'}: " << find_longest_string(str_list_longest) << std::endl; // Expected: grapefruit
+
+    // 6. Find median
+    std::vector<int> nums_median_odd = {5, 2, 8, 1, 9};
+    std::cout << "6. Median of {5, 2, 8, 1, 9}: " << find_median(nums_median_odd) << std::endl; // Expected: 5.0 (after sorting: 1, 2, 5, 8, 9)
+    std::vector<int> nums_median_even = {5, 2, 8, 1};
+    std::cout << "   Median of {5, 2, 8, 1}: " << find_median(nums_median_even) << std::endl; // Expected: 3.5 (after sorting: 1, 2, 5, 8)
+
+    // 7. Remove even numbers
+    std::vector<int> nums_remove_even = {1, 2, 3, 4, 5, 6, 7};
+    std::vector<int> odd_nums = remove_even_numbers(nums_remove_even);
+    std::cout << "7. {1, 2, 3, 4, 5, 6, 7} with evens removed: ";
+    for (int num : odd_nums) {
+        std::cout << num << " "; // Expected: 1 3 5 7
+    }
+    std::cout << std::endl;
+
+    // 8. Sort strings alphabetically
+    std::vector<std::string> str_list_sort = {"zebra", "apple", "cat", "dog"};
+    std::vector<std::string> sorted_str = sort_strings_alphabetically(str_list_sort);
+    std::cout << "8. {'zebra', 'apple', 'cat', 'dog'} sorted: ";
+    for (const std::string& s : sorted_str) {
+        std::cout << s << " "; // Expected: apple cat dog zebra
+    }
+    std::cout << std::endl;
+
+    // 9. Sum all integers
+    std::vector<int> nums_sum = {10, -5, 20, -15};
+    std::cout << "9. Sum of {10, -5, 20, -15}: " << sum_all_integers(nums_sum) << std::endl; // Expected: 10
+
+    // 10. Reverse all strings
+    std::vector<std::string> str_list_reverse = {"hello", "world", "cpp"};
+    std::vector<std::string> reversed_str_list = reverse_all_strings(str_list_reverse);
+    std::cout << "10. {'hello', 'world', 'cpp'} reversed: ";
+    for (const std::string& s : reversed_str_list) {
+        std::cout << s << " "; // Expected: olleh dlrow ppc
+    }
+    std::cout << std::endl;
+
+    return 0;
+}
